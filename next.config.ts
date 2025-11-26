@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    proxy: true,  // WAJIB SUPAYA proxy.ts HIDUP
+  },
 };
 
 export default nextConfig;
