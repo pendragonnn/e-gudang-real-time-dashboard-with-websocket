@@ -12,7 +12,8 @@ export default function LoginPage() {
 
     const form = e.target as HTMLFormElement;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
-    const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+    const password = (form.elements.namedItem("password") as HTMLInputElement)
+      .value;
 
     setError(""); // reset error
 
@@ -66,6 +67,13 @@ export default function LoginPage() {
             required
           />
         </div>
+
+        <p className="text-center text-sm">
+          Belum punya akun?{" "}
+          <a href="/register" className="text-blue-600">
+            Register
+          </a>
+        </p>
 
         <button
           type="submit"
