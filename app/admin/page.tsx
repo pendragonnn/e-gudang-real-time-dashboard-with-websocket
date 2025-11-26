@@ -1,12 +1,11 @@
 "use client";
 
+import { socket } from "@/src/socket/client";
+
 export default function AdminPage() {
   async function handleLogout() {
-    await fetch("/api/logout", {
-      method: "POST",
-    });
-
-    // Redirect ke login
+    socket.disconnect();    // putuskan websocket
+    await fetch("/api/logout", { method: "POST" });
     window.location.href = "/login";
   }
 
