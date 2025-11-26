@@ -1,13 +1,17 @@
-import { prisma } from './lib/prisma';
+import { prisma } from "./lib/prisma";
+import bcrypt from "bcrypt";
 
 async function main() {
   console.log("=== Prisma Test Query ===");
 
+  // Hash password
+  const passwordHash = await bcrypt.hash("password123", 10);
+
   // 1. Create new user
   const user = await prisma.user.create({
     data: {
-      email: "alice@egudang.local",
-      password: "password123",
+      email: "alice2@egudang.local",
+      password: passwordHash,
       name: "Alice",
       role: "admin",
     },
