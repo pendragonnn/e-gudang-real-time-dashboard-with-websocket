@@ -18,6 +18,9 @@ export default function LoginPage() {
 
     const res = await fetch("/api/login", {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({ email, password }),
     });
 
@@ -27,8 +30,7 @@ export default function LoginPage() {
       return;
     }
 
-    // Redirect ke admin page
-    router.replace("/admin");
+    router.replace("/admin", { scroll: false });
   }
 
   return (
